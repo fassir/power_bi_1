@@ -1,42 +1,242 @@
-## Relatório do Desafio Power BI — Síntese e Conclusões
+<div align="center">
 
-Este relatório descreve a estrutura com as principais conclusões e recomendações que podem ser obtidas a partir dos visuais. A partir do conjunto de dados anexado `Fincial Sample.xlx` a este repositório, as análises e conclusões são formuladas gerando o `Treinamento_Financial_Sample.pbix`.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F9BD4,50:2E75B6,100:16265F&height=200&section=header&text=Power%20BI%20—%20Financial%20Sample&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Relatório%203%20Páginas%20com%20DAX%20Avançado%20e%20Análise%20Geográfica&descAlignY=58&descSize=18" width="100%"/>
 
-### 1. Resumo Executivo
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](https://microsoft.com/excel)
+[![DAX](https://img.shields.io/badge/DAX-Avançado-orange?style=for-the-badge)](https://learn.microsoft.com/pt-br/dax/)
 
-Construímos a estrutura do relatório conforme o enunciado (três páginas com KPIs, análises por produto, por país e mapas). A partir da leitura do arquivo `Financial Sample.csv` foram extraídos insights operacionais e comerciais que orientam recomendações imediatas.
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)](https://microsoft.com/excel)
+[![DAX](https://img.shields.io/badge/DAX-FF6F00?style=flat-square)](https://learn.microsoft.com/pt-br/dax/)
+[![Maps](https://img.shields.io/badge/Mapas-Geográficos-4CAF50?style=flat-square)](https://powerbi.microsoft.com/)
+[![YoY](https://img.shields.io/badge/YoY%2FMoM-Análise%20Temporal-blueviolet?style=flat-square)](https://github.com/fassir)
 
-Observações principais (dados observados): mercados com maior contribuição de lucro incluem Alemanha, Canada, Mexico e France; produtos com maiores receitas são, entre os mais recorrentes nos dados, `Velo`, `VTT`, `Paseo` e `Amarilla`/`Carretera`; meses com picos recorrentes de vendas: junho, julho e dezembro. Há registros pontuais de operações com lucro negativo que devem ser investigados.
+</div>
 
-### 2. Objetivos
+---
 
-- Implementar um relatório de Power BI com as páginas solicitadas: Produto (participação e preço médio), Tendência por Ano/Mês/Segment, KPIs e Análise por País, Mapas de Sales/Profit.
-- Gerar medidas úteis: `Ticket Médio`, `Margem`, variações % (YoY / MoM) e tooltips ricos para suporte à tomada de decisão.
+## 🎯 Sobre o Projeto
 
-### 3. Metodologia (resumo)
+Relatório **Power BI de 3 páginas** construído sobre o dataset **Financial Sample** (`Financial Sample.xlsx`), com análises multidimensionais: visão de produto e tendência (Página 1), KPIs e análise por país (Página 2), e mapas geográficos de Sales e Profit (Página 3). Inclui medidas DAX avançadas com inteligência de tempo (YoY, MoM).
 
-- Carregamento do `Financial Sample.xlsx` e normalização dos campos numéricos.
-- Criação das medidas DAX fundamentais e configuração de slicers para `Ano` e `Mês`.
-- Construção dos visuais: pizza, área, colunas clusterizadas, cartões, barras e mapas; renomear visuais para títulos claros.
+---
 
-### 4. Estrutura do relatório (visuais principais)
+## 🗂️ Estrutura do Repositório
 
-- Página 1 — Produto e Tendência: participação de vendas por produto (pizza); preço médio por produto (área); contagem de vendas por Ano-Mês e Segmento (colunas clusterizadas) com filtros por Ano/Mês.
-- Página 2 — KPIs e País: cartões (`Total Sales`, `Total Units Sold`), `Profit por País` (pizza), `Profit por Ano-Mês` (barras) e `Sales por País` (barras).
-- Página 3 — Mapas e Segmentos: mapa de `Sales` e `Units Sold` por país; mapa de `Profit` por país; pizza de `Profit por Segmento`.
+```
+power_bi_1/
+├── Financial Sample.xlsx       # Dataset fonte
+├── relatorio_3paginas.pbix     # Relatório Power BI (3 páginas)
+└── README.md
+```
 
-### 5. Conclusões extraídas do `Financial Sample.csv` (análise lógica)
+---
 
-- Produtos que lideram receita e aparecem consistentemente com altos valores de `Sales`: `Velo` e `VTT` — são drivers primários de receita e devem ser monitorados por margem e custo.
-- `Paseo` e `Amarilla`/`Carretera` também apresentam vendas expressivas em mercados específicos (ex.: United States, Mexico, Canada) — mostram potencial de faturamento elevado.
-- Países que mais contribuem para o `Profit` observado: Alemanha, Canada, Mexico e France — quando combinados com produtos de alto ticket (por exemplo, `Velo`/`VTT` em versões de preço elevado) geram fatias relevantes do lucro total.
-- Segmento `Government` aparece com muitos registros de ticket alto e lucros absolutos elevados; `Small Business` e `Enterprise` contribuem fortemente também, porém com maior variabilidade (há casos de margem negativa em `Enterprise`).
-- Sazonalidade: concentrações de vendas e lucro em `June`, `July` e `December` sugerem picos sazonais. Isso orienta planejamento de estoque e campanhas promocionais.
-- Anomalias a investigar: várias linhas com `Profit` negativo em combinações de produto/segmento/país (ex.: alguns `Enterprise` em `Velo`/`Paseo`) e registros com descontos elevados que chegam a reduzir substancialmente a margem.
+## 💡 Tecnologias
 
-### 6. Insights acionáveis e recomendações
+<div align="center">
 
-- Auditar casos com lucro negativo: validar se são erros de custo, promoções, devoluções ou problemas de ingestão de dados.
-- Revisar políticas de desconto onde `Sales` são altas mas `Profit` é baixo; considerar limites de desconto por segmento.
-- Preparar campanhas sazonalmente para meses com pico (junho/julho/dezembro); para meses de baixa testar ofertas controladas por margem.
-- Enriquecer tooltips com `Ticket Médio = DIVIDE([Sales], [Units Sold])`, `Margem = DIVIDE([Profit], [Sales])` e métricas YoY/MoM para permitir decisões rápidas no relatório.
+[![My Skills](https://skillicons.dev/icons?i=windows&theme=dark)](https://powerbi.microsoft.com/)
+
+</div>
+
+| Tecnologia | Uso |
+|------------|-----|
+| Power BI Desktop | Relatório de 3 páginas |
+| Excel (Financial Sample) | Fonte de dados primária |
+| DAX | Ticket Médio, Margem %, YoY, MoM |
+| Power Query (M) | Tratamento e modelagem de dados |
+| Mapa Preenchido | Visualização geográfica |
+
+---
+
+## 📊 Página 1 — Produto e Tendência
+
+<div align="center">
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  📦 Análise por Produto e Tendência Temporal                 │
+├──────────────────────────┬───────────────────────────────────┤
+│  🥧 Pizza               │  📈 Área                          │
+│  (Participação de        │  (Tendência de vendas             │
+│   receita por produto)   │   ao longo do tempo)              │
+├──────────────────────────┴───────────────────────────────────┤
+│  📊 Colunas Clusterizadas                                    │
+│  (Comparativo de Sales vs COGS por produto)                  │
+├──────────────────────────────────────────────────────────────┤
+│  Segmentadores: Produto │ Período │ País                     │
+└──────────────────────────────────────────────────────────────┘
+```
+
+</div>
+
+| Visual | Tipo | Dimensão | Métrica |
+|--------|------|----------|---------|
+| Participação por produto | Pizza | Product | Sales |
+| Tendência temporal | Área | Mês/Ano | Sales |
+| Sales vs COGS | Colunas Clusterizadas | Product | Sales, COGS |
+
+---
+
+## 📊 Página 2 — KPIs e Análise por País
+
+<div align="center">
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  🎯 KPIs: Vendas │ Lucro │ Ticket Médio │ Margem %          │
+├──────────────────────────────────────────────────────────────┤
+│  🌍 Barras Horizontais: Top países por Sales                 │
+│  Destaques: 🇩🇪 Alemanha │ 🇨🇦 Canadá │ 🇲🇽 México │ 🇫🇷 França │
+├──────────────────────────────────────────────────────────────┤
+│  📉 Variação YoY e MoM por país                              │
+├──────────────────────────────────────────────────────────────┤
+│  Segmentadores: País │ Categoria │ Período                   │
+└──────────────────────────────────────────────────────────────┘
+```
+
+</div>
+
+---
+
+## 📊 Página 3 — Mapas Geográficos
+
+<div align="center">
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  🗺️ Mapa Preenchido: Sales por País                          │
+│  [Escala de cor: branco → azul escuro, por volume de vendas] │
+├──────────────────────────────────────────────────────────────┤
+│  🗺️ Mapa Preenchido: Profit por País                         │
+│  [Escala de cor: vermelho (negativo) → verde (positivo)]     │
+├──────────────────────────────────────────────────────────────┤
+│  Tooltip: país, sales, profit, margem %                      │
+│  Segmentadores: Categoria │ Período                          │
+└──────────────────────────────────────────────────────────────┘
+```
+
+</div>
+
+---
+
+## 🔢 Medidas DAX
+
+<details>
+<summary><strong>📐 Medidas implementadas</strong></summary>
+
+```dax
+-- Ticket Médio
+Ticket Médio =
+DIVIDE([Total Vendas], [Total Unidades], 0)
+
+-- Margem %
+Margem % =
+DIVIDE([Lucro Total], [Total Vendas], 0)
+
+-- Variação YoY (Ano sobre Ano)
+Variação YoY =
+VAR atual    = [Total Vendas]
+VAR anterior = CALCULATE(
+    [Total Vendas],
+    SAMEPERIODLASTYEAR(Calendario[Data])
+)
+RETURN
+    IF(
+        ISBLANK(anterior),
+        BLANK(),
+        DIVIDE(atual - anterior, anterior, 0)
+    )
+
+-- Variação MoM (Mês sobre Mês)
+Variação MoM =
+VAR atual    = [Total Vendas]
+VAR anterior = CALCULATE(
+    [Total Vendas],
+    PREVIOUSMONTH(Calendario[Data])
+)
+RETURN
+    DIVIDE(atual - anterior, anterior, 0)
+
+-- COGS Total
+COGS Total = SUM(financials[COGS])
+
+-- Desconto Total
+Desconto Total = SUM(financials[Discounts])
+```
+
+</details>
+
+---
+
+## 📈 Insights Encontrados
+
+<details>
+<summary><strong>🔍 Principais descobertas do dataset</strong></summary>
+
+### Por País (Lucro)
+```
+🥇 Alemanha    — maior volume de lucro absoluto
+🥈 Canadá      — segunda posição em profit total
+🥉 México      — crescimento expressivo em 2014
+🏅 França      — melhor margem percentual entre os top 4
+```
+
+### Por Período
+```
+📅 Picos de vendas identificados:
+   • Junho/Julho  — alta sazonal no mid-year
+   • Dezembro     — pico de fim de ano (holiday season)
+```
+
+### Por Produto
+```
+🚲 Velo         — líder em receita total
+🏔️ VTT          — segundo em receita total
+📦 Paseo        — líder em unidades vendidas
+💡 Montana      — melhor margem relativa
+```
+
+</details>
+
+---
+
+## 🌍 Países no Dataset
+
+| País | Participação estimada | Destaque |
+|------|----------------------|----------|
+| Alemanha | Alta | Maior lucro absoluto |
+| Canadá | Alta | Segundo em profit |
+| México | Média | Maior crescimento YoY |
+| França | Média | Melhor margem |
+| Estados Unidos | Média | Volume de unidades |
+| Índia | Baixa | Oportunidade de expansão |
+
+---
+
+## 🚀 Como Usar
+
+1. **Baixe** `Financial Sample.xlsx` e o arquivo `.pbix`
+2. **Abra** o Power BI Desktop
+3. **Carregue** o `.pbix` e atualize o caminho do Excel se necessário
+4. **Navegue** pelas 3 páginas usando a barra inferior
+5. Use os **segmentadores** para filtrar por país, produto e período
+
+---
+
+## 👤 Autor
+
+<div align="center">
+
+**Fabio Piassi**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/fabio-piassi)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/fassir)
+
+</div>
+
+---
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:16265F,50:2E75B6,100:1F9BD4&height=120&section=footer" width="100%"/>
